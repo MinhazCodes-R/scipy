@@ -794,6 +794,18 @@ class TestInsert:
         xp_assert_close(spl_yy(xx), spl_yy1(xx), atol=1e-15)
 
 
+    def test_insert_parametric_periodic(self):
+        # gh-27425: `per` was ignored for parametric splines
+        phi = np.linspace(0, 2*np.pi, 12)
+        (t, c, k), _ = splprep([np.cos(phi), np.sin(phi)], s=0, per=1)
+
+        tt, cc, _ = insert(0.05, (t, c, k), per=1)
+
+        for c_dim, cc_dim in zip(c, cc):
+            t_exp, c_exp, _ = insert(0.05, (t, c_dim, k), per=1)
+            xp_assert_close(tt, t_exp, atol=1e-15)
+            xp_assert_close(cc_dim, c_exp, atol=1e-15)
+
     @pytest.mark.parametrize(
         'xval, m', [(0.0, 2), (1.0, 3), (1.5, 5), (4, 2), (7.0, 2)]
     )
