@@ -1852,6 +1852,12 @@ class TestPPoly:
 
 @make_xp_test_case(BPoly)
 class TestBPoly:
+    def test_construct_fast(self, xp):
+        x = xp.asarray([0, 1], dtype=xp.float64)
+        c = xp.asarray([[1], [2], [4]], dtype=xp.float64)
+        bp = BPoly.construct_fast(c, x)   # (1-x)**2 + 4 * x*(1-x) + 4 * x**2
+        xp_assert_close(bp(0.5), xp.asarray(2.25, dtype=xp.float64))
+
     def test_simple(self, xp):
         x = xp.asarray([0, 1])
         c = xp.asarray([[3]])
